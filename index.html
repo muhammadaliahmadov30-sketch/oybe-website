@@ -1,60 +1,59 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="obsidian">
+<html lang="uz" data-theme="aurora">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oybe | Oybe website</title>
-  <meta name="description" content="Oybe website — YouTube, Telegram, Discord & Roblox links with music and custom visual effects." />
-  <meta name="theme-color" content="#07070b" />
+  <meta name="description" content="Oybe website — vip_oybe. YouTube, Telegram, Discord & Roblox." />
+  <meta name="theme-color" content="#05070e" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://www.youtube.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Custom Cursor -->
-  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <!-- Ultra-light GPU pointer glow (keeps native cursor 100% lag-free) -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-  <!-- Background Layers -->
+  <!-- Dramatic Non-Seasonal Background Stage -->
   <div class="bg-stage" aria-hidden="true">
-    <div class="bg-image" id="bgImage"></div>
-    <div class="bg-aura aura-1"></div>
-    <div class="bg-aura aura-2"></div>
+    <div class="bg-image"></div>
+    <div class="bg-aurora aurora-a"></div>
+    <div class="bg-aurora aurora-b"></div>
+    <div class="bg-aurora aurora-c"></div>
+    <div class="bg-grid"></div>
     <div class="bg-vignette"></div>
-    <div class="bg-grain"></div>
     <canvas id="fxCanvas"></canvas>
   </div>
 
-  <!-- Entry / Welcome Overlay -->
-  <div class="welcome-overlay" id="welcomeOverlay" role="button" tabindex="0" aria-label="Enter Oybe website">
-    <div class="welcome-glow"></div>
+  <!-- Auto-Entering Welcome Screen (3s — NO countdown numbers, pure text effects) -->
+  <div class="welcome-overlay" id="welcomeOverlay" role="button" tabindex="0" aria-label="Welcome to Oybe website">
+    <div class="welcome-halo" aria-hidden="true"></div>
+    <div class="welcome-beam beam-1" aria-hidden="true"></div>
+    <div class="welcome-beam beam-2" aria-hidden="true"></div>
     <div class="welcome-content">
       <div class="welcome-kicker">
         <span class="pulse-dot"></span>
-        <span>ENTER EXPERIENCE</span>
+        <span>VIP_OYBE</span>
       </div>
-      <h1 class="welcome-title">
-        <span class="welcome-title-main" data-text="Welcome">Welcome</span>
+
+      <h1 class="welcome-title" aria-label="Welcome">
+        <span class="w-char" style="--i:0">W</span><span class="w-char" style="--i:1">e</span><span class="w-char" style="--i:2">l</span><span class="w-char" style="--i:3">c</span><span class="w-char" style="--i:4">o</span><span class="w-char" style="--i:5">m</span><span class="w-char" style="--i:6">e</span>
       </h1>
-      <p class="welcome-subtitle">Oybe website</p>
-      <div class="welcome-cta">
-        <span class="welcome-btn">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="6 4 20 12 6 20 6 4"></polygon>
-          </svg>
-          <span>Click anywhere to enter</span>
-        </span>
-      </div>
-      <p class="welcome-note">Audio will start automatically</p>
+
+      <div class="welcome-rule" aria-hidden="true"></div>
+
+      <p class="welcome-subtitle">
+        <span class="sub-glow">Oybe website</span>
+      </p>
     </div>
   </div>
 
-  <!-- Floating HUD Controls -->
+  <!-- Floating HUD -->
   <header class="hud" id="hud">
-    <!-- Top-Left Volume Pill (guns.lol style) -->
     <div class="sound-pill" id="soundPill">
-      <button class="hud-icon-btn" id="muteBtn" type="button" aria-label="Toggle mute" title="Mute / Unmute (M)">
+      <button class="hud-icon-btn" id="muteBtn" type="button" aria-label="Ovoz" title="Ovoz (M)">
         <svg id="iconVolOn" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
           <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
@@ -66,52 +65,51 @@
           <line x1="17" y1="9" x2="23" y2="15"></line>
         </svg>
       </button>
+      <span class="tap-sound-label hidden" id="tapSoundLabel">Ovoz</span>
       <div class="sound-slider-wrap">
-        <input id="volumeSlider" type="range" min="0" max="100" value="65" aria-label="Volume" />
+        <input id="volumeSlider" type="range" min="0" max="100" value="75" aria-label="Ovoz balandligi" />
       </div>
     </div>
 
-    <!-- Top-Right Vibe & FX Switcher -->
     <div class="hud-controls">
-      <button class="hud-chip" id="fxToggleBtn" type="button" title="Switch background effect">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
-        </svg>
-        <span id="fxLabel">Stars</span>
+      <button class="hud-chip" id="fxToggleBtn" type="button" title="Orqa fon effektini almashtirish">
+        <span class="fx-dot"></span>
+        <span id="fxLabel">Aurora</span>
       </button>
-      <div class="theme-dots" role="group" aria-label="Accent theme">
-        <button class="theme-dot active" data-theme-pick="obsidian" type="button" title="Obsidian Silver" aria-label="Obsidian Silver"></button>
+      <div class="theme-dots" role="group" aria-label="Rang temasi">
+        <button class="theme-dot active" data-theme-pick="aurora" type="button" title="Aurora Cyan" aria-label="Aurora Cyan"></button>
         <button class="theme-dot" data-theme-pick="violet" type="button" title="Neon Violet" aria-label="Neon Violet"></button>
-        <button class="theme-dot" data-theme-pick="cyan" type="button" title="Cyber Cyan" aria-label="Cyber Cyan"></button>
-        <button class="theme-dot" data-theme-pick="crimson" type="button" title="Crimson Night" aria-label="Crimson Night"></button>
+        <button class="theme-dot" data-theme-pick="silver" type="button" title="Chrome Silver" aria-label="Chrome Silver"></button>
+        <button class="theme-dot" data-theme-pick="crimson" type="button" title="Crimson Glow" aria-label="Crimson Glow"></button>
       </div>
     </div>
   </header>
 
-  <!-- Main Stage -->
+  <!-- Main Profile Stage -->
   <main class="stage" id="mainStage">
     <div class="card-perspective" id="cardPerspective">
       <section class="profile-card" id="profileCard" aria-label="Oybe profile">
-        <div class="card-border-glow" aria-hidden="true"></div>
+        <div class="card-glow-ring" aria-hidden="true"></div>
         <div class="card-sheen" id="cardSheen" aria-hidden="true"></div>
+
         <div class="card-inner">
-          <!-- Profile Top Banner Strip -->
+          <!-- Banner Strip -->
           <div class="card-banner" aria-hidden="true">
             <div class="banner-shimmer"></div>
+            <span class="banner-left">OYBE WEBSITE</span>
             <div class="banner-tag">
-              <span class="mini-eq" id="bannerEq">
-                <i></i><i></i><i></i>
-              </span>
-              <span>OYBE.SPACE</span>
+              <span class="mini-eq" id="bannerEq"><i></i><i></i><i></i></span>
+              <span>VIP_OYBE</span>
             </div>
           </div>
 
-          <!-- Avatar + Identity -->
+          <!-- Circular Avatar + Identity -->
           <div class="profile-header">
             <div class="avatar-wrap">
               <div class="avatar-ring"></div>
-              <img src="assets/avatar.jpg" alt="Oybe avatar" class="avatar-img" id="avatarImg" onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';" />
-              <div class="avatar-fallback" id="avatarFallback" aria-hidden="true">O</div>
+              <div class="avatar-circle">
+                <img src="assets/avatar.jpg" alt="vip_oybe avatar" class="avatar-img" id="avatarImg" />
+              </div>
               <span class="status-badge" title="Online"></span>
             </div>
 
@@ -122,10 +120,10 @@
                   <svg class="sparkle s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
                   <svg class="sparkle s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
                 </h2>
+                <span class="handle-pill">@vip_oybe</span>
               </div>
 
-              <!-- Glowing Badges -->
-              <div class="badges" aria-label="Profile badges">
+              <div class="badges" aria-label="Badges">
                 <span class="badge" data-tip="Verified">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l2.4 2.1 3.2-.3 1.1 3 2.7 1.7-.7 3.1 1.4 2.9-2.4 2.1-.3 3.2-3 .9-1.9 2.6-3-.9-3 .9-1.9-2.6-3-.9-.3-3.2-2.4-2.1 1.4-2.9-.7-3.1 2.7-1.7 1.1-3 3.2.3L12 2zm-1.1 13.6l5.3-5.3-1.4-1.4-3.9 3.9-1.8-1.8-1.4 1.4 3.2 3.2z"/></svg>
                 </span>
@@ -138,12 +136,11 @@
                 <span class="badge" data-tip="Music On">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
                 </span>
-                <span class="badge" data-tip="Early Member">
+                <span class="badge" data-tip="Active">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
                 </span>
               </div>
 
-              <!-- Handle + Typewriter Bio -->
               <p class="bio-line">
                 <span id="typewriterText">Oybe website</span><span class="type-caret" aria-hidden="true">|</span>
               </p>
@@ -152,27 +149,27 @@
 
           <!-- Meta Chips -->
           <div class="meta-row">
-            <button class="meta-chip copy-trigger" type="button" data-copy="oybe3333" title="Click to copy Roblox username">
+            <button class="meta-chip copy-trigger" type="button" data-copy="oybe3333" title="Roblox nomini nusxalash">
               <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M6.4 2L2 17.6 17.6 22 22 6.4 6.4 2zm7.4 12.1l-3.9-1.1 1.1-3.9 3.9 1.1-1.1 3.9z"/></svg>
               <span>@oybe3333</span>
             </button>
-            <div class="meta-chip" title="Profile views (saved in this browser)">
+            <div class="meta-chip" title="Ko'rishlar">
               <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path>
                 <circle cx="12" cy="12" r="3"></circle>
               </svg>
               <span id="viewCount">1,337</span>
             </div>
-            <div class="meta-chip" title="Status">
+            <div class="meta-chip" title="Vaqt">
               <span class="online-pip"></span>
-              <span>Active</span>
+              <span id="liveClock">--:--</span>
             </div>
           </div>
 
-          <!-- Discord / Roblox Styled Presence Card -->
+          <!-- Roblox Presence Card -->
           <div class="presence-card">
             <div class="presence-icon">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
                 <path d="M6.4 2L2 17.6 17.6 22 22 6.4 6.4 2zm7.4 12.1l-3.9-1.1 1.1-3.9 3.9 1.1-1.1 3.9z"/>
               </svg>
             </div>
@@ -181,9 +178,9 @@
                 <span>oybe3333</span>
                 <span class="presence-pill">ROBLOX</span>
               </div>
-              <div class="presence-sub">Playing • Click to copy or visit profile</div>
+              <div class="presence-sub">Active • Nusxalash yoki profilga o'tish</div>
             </div>
-            <button class="presence-copy-btn copy-trigger" type="button" data-copy="oybe3333" title="Copy Roblox username">
+            <button class="presence-copy-btn copy-trigger" type="button" data-copy="oybe3333" title="Roblox nomini nusxalash">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -191,7 +188,7 @@
             </button>
           </div>
 
-          <!-- Social Icon Quick Row -->
+          <!-- Quick Social Icon Row -->
           <div class="icon-row" aria-label="Quick social links">
             <a class="social-icon yt" href="https://www.youtube.com/@vip_oybeRBX" target="_blank" rel="noopener noreferrer" aria-label="YouTube @vip_oybeRBX" data-tip="YouTube">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
@@ -207,7 +204,7 @@
             </a>
           </div>
 
-          <!-- Full Interactive Link Cards -->
+          <!-- Link Cards -->
           <div class="links-grid">
             <a class="link-card yt" href="https://www.youtube.com/@vip_oybeRBX" target="_blank" rel="noopener noreferrer">
               <span class="link-glow"></span>
@@ -258,45 +255,37 @@
             </a>
           </div>
 
-          <!-- Built-in Music Player Widget with Live Visualizer -->
+          <!-- YouTube Live Music Player (videoId: 4XnfqCHA6VQ) -->
           <div class="player-card" id="playerCard">
             <div class="player-top">
-              <div class="player-art" id="playerArt">
-                <div class="player-vinyl" id="playerVinyl">
-                  <span></span>
-                </div>
+              <div class="yt-thumb-wrap" id="ytThumbWrap" title="Video">
+                <div id="ytPlayer"></div>
               </div>
               <div class="player-meta">
-                <div class="player-title" id="trackTitle">Midnight Phonk</div>
-                <div class="player-artist" id="trackArtist">Oybe Sound • Ambient Mix</div>
+                <div class="player-title" id="trackTitle">Now Playing • Oybe</div>
+                <div class="player-artist" id="trackArtist">YouTube Music • Autoplay</div>
               </div>
               <div class="player-actions">
-                <button class="p-btn" id="prevTrackBtn" type="button" title="Previous track" aria-label="Previous track">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                <button class="p-btn p-sub" id="toggleVideoBtn" type="button" title="Videoni ko'rish / yashirish" aria-label="Video preview">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="14" height="14" rx="2"></rect>
+                    <polygon points="16 10 22 7 22 17 16 14 16 10"></polygon>
+                  </svg>
                 </button>
                 <button class="p-btn p-play" id="playPauseBtn" type="button" title="Play / Pause (Space)" aria-label="Play or pause">
                   <svg id="iconPlay" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                   <svg id="iconPause" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
                 </button>
-                <button class="p-btn" id="nextTrackBtn" type="button" title="Next track (N)" aria-label="Next track">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M16 6h2v12h-2zm-10 0l8.5 6L6 18z"/></svg>
-                </button>
               </div>
             </div>
 
-            <!-- Real-time Audio Visualizer -->
-            <canvas id="visualizer" width="380" height="36" aria-hidden="true"></canvas>
-
             <div class="player-bottom">
               <span class="p-time" id="timeCurrent">0:00</span>
-              <div class="progress-bar" id="progressBar" role="slider" aria-label="Track progress" tabindex="0">
+              <div class="progress-bar" id="progressBar" role="slider" aria-label="Musiqa progressi" tabindex="0">
                 <div class="progress-fill" id="progressFill"></div>
               </div>
-              <span class="p-time" id="timeTotal">LOOP</span>
-              <label class="mp3-upload" title="Load your own MP3 file">
-                <input type="file" id="mp3Input" accept="audio/*" hidden />
-                <span>+ MP3</span>
-              </label>
+              <span class="p-time" id="timeTotal">0:00</span>
+              <a class="ext-track-btn" href="https://www.youtube.com/watch?v=4XnfqCHA6VQ" target="_blank" rel="noopener noreferrer" title="YouTube da ochish">YT ↗</a>
             </div>
           </div>
 
@@ -304,18 +293,14 @@
           <footer class="card-footer">
             <span>© 2026 <strong>Oybe website</strong></span>
             <span class="dot-sep">•</span>
-            <span class="kbd-hint">M mute • T theme • N track</span>
+            <span class="kbd-hint">M mute • T tema • Space play</span>
           </footer>
         </div>
       </section>
     </div>
   </main>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <!-- Optional auto-loaded music.mp3 (drop a music.mp3 next to index.html to override synth tracks) -->
-  <audio id="externalAudio" loop preload="auto"></audio>
 
   <script src="script.js"></script>
 </body>
